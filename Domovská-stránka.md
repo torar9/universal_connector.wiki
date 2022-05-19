@@ -16,7 +16,9 @@ Po zapojení mikrokontroleru ESP32 se vytvoří Wi-Fi Access-Point s názvem **E
 
 Po připojení na tento Access-Point bude k dispozici konfigurační prostředí na adrese **192.168.4.1**.
 
-Na konfigurační stránce je potřeba vyplnit JSON formulář a odeslat kliknutím na tlačítko **Send**. 
+Na konfigurační stránce je potřeba vyplnit JSON formulář a odeslat kliknutím na tlačítko **Send**.
+
+Formulář slouží pro připojení se na Wi-Fi a server.
 
 ```json
 {

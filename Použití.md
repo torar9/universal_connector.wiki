@@ -53,3 +53,25 @@ Rozhraní obsahuje tři metody:
 - `storeInto(JsonArray& arr)`
 
   Uloží uložené data z měření do JSON pole.
+
+Příklad implementace metody `storeInto(JsonArray& arr)`
+
+```cpp
+void HTU21DSensor::storeInto(JsonArray& arr)
+{
+    JsonObject measurement = arr.createNestedObject();
+    
+    measurement[F("sensor_name")] = SENSOR_NAME;
+    measurement[F("temperature")] = temperature;
+    measurement[F("humidity")] = humidity;
+}
+```
+
+Výsledný JSON dokument:
+```json
+{
+"sensor_name": "HTU21D",
+"temperature": "22.56",
+"humidity": "50.26"
+}
+```

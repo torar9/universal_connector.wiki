@@ -13,7 +13,7 @@ user@server:~$ sudo apt install postgresql postgresql-contrib postgresql-client
 user@server:~$ sudo systemctl enable postgresql # Spustit PostgreSQL po spuštění systému
 user@server:~$ sudo systemctl start postgresql # Spustit PostgreSQL ihned
 ```
-Nastavení PostgreSQL
+Nastavení PostgreSQL a importování databáze ze souboru **doc/dbexport.pgsql**.
 ```console
 user@server:~$ cd /etc/postgresql/X/main # X -> verze PostgreSQL
 user@server:~$ sudo cp pg_hba.conf pg_hba.conf.old # Záloha konfiguračních souborů
@@ -23,6 +23,7 @@ postgres@server:~$ psql # Vstup do postgres terminálu, následně vytvoření d
 psql> create database insys;
       ALTER USER postgres WITH PASSWORD 'DOPLNIT';
       exit
+postgres@server:~$ psql -U postgres insys [cesta k dbexport.pgsql souboru]
 postgres@server:~$ exit
 user@server:~$ sudo systemctl restart postgresql # Restartovat službu PostgreSQL a aplikovat tak změny
 ```
